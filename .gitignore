@@ -1,0 +1,19 @@
+# Virtualenvs & Python caches
+.venv/
+.venv312/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Build & packaging outputs
+build/
+dist/
+MONO.spec
+
+# Test / sweep outputs & scratch dumps
+out/
+tools/work/
+.pytest_cache/
+
+# macOS clutter
+.DS_Store

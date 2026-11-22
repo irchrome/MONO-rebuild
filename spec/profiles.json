@@ -1,0 +1,1890 @@
+{
+  "filter_fields": [
+    "曝光",
+    "黑场",
+    "白场",
+    "对比",
+    "阴影",
+    "高光",
+    "暗角",
+    "颗粒"
+  ],
+  "tone_param_order": [
+    "exposure",
+    "black_point",
+    "white_point",
+    "contrast",
+    "shadows",
+    "highlights",
+    "vignette",
+    "grain"
+  ],
+  "tone_ranges": [
+    [
+      -100,
+      100
+    ],
+    [
+      -100,
+      100
+    ],
+    [
+      -100,
+      100
+    ],
+    [
+      -100,
+      100
+    ],
+    [
+      -100,
+      100
+    ],
+    [
+      -100,
+      100
+    ],
+    [
+      -100,
+      100
+    ],
+    [
+      0,
+      100
+    ]
+  ],
+  "filters": [
+    {
+      "index": 0,
+      "name": "极速",
+      "name_zh": "极速",
+      "en": "Turbo",
+      "name_en": "Turbo",
+      "preset": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 0,
+        "white_point": 0,
+        "contrast": 0,
+        "shadows": 0,
+        "highlights": 0,
+        "vignette": 0,
+        "grain": 0
+      },
+      "nr": 0,
+      "denoise": 0,
+      "special": null
+    },
+    {
+      "index": 1,
+      "name": "标准",
+      "name_zh": "标准",
+      "en": "Standard",
+      "name_en": "Standard",
+      "preset": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 0,
+        "white_point": 0,
+        "contrast": 0,
+        "shadows": 0,
+        "highlights": 0,
+        "vignette": 0,
+        "grain": 0
+      },
+      "nr": 22,
+      "denoise": 22,
+      "special": null
+    },
+    {
+      "index": 2,
+      "name": "高反差",
+      "name_zh": "高反差",
+      "en": "High Contrast",
+      "name_en": "High Contrast",
+      "preset": [
+        0,
+        10,
+        8,
+        35,
+        0,
+        0,
+        25,
+        12
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 10,
+        "white_point": 8,
+        "contrast": 35,
+        "shadows": 0,
+        "highlights": 0,
+        "vignette": 25,
+        "grain": 12
+      },
+      "nr": 35,
+      "denoise": 35,
+      "special": null
+    },
+    {
+      "index": 3,
+      "name": "银盐",
+      "name_zh": "银盐",
+      "en": "Silver",
+      "name_en": "Silver",
+      "preset": [
+        3,
+        4,
+        0,
+        8,
+        18,
+        22,
+        20,
+        48
+      ],
+      "params": {
+        "exposure": 3,
+        "black_point": 4,
+        "white_point": 0,
+        "contrast": 8,
+        "shadows": 18,
+        "highlights": 22,
+        "vignette": 20,
+        "grain": 48
+      },
+      "nr": 24,
+      "denoise": 24,
+      "special": "film"
+    },
+    {
+      "index": 4,
+      "name": "柔焦",
+      "name_zh": "柔焦",
+      "en": "Soft Focus",
+      "name_en": "Soft Focus",
+      "preset": [
+        10,
+        0,
+        10,
+        0,
+        40,
+        0,
+        5,
+        6
+      ],
+      "params": {
+        "exposure": 10,
+        "black_point": 0,
+        "white_point": 10,
+        "contrast": 0,
+        "shadows": 40,
+        "highlights": 0,
+        "vignette": 5,
+        "grain": 6
+      },
+      "nr": 18,
+      "denoise": 18,
+      "special": null
+    },
+    {
+      "index": 5,
+      "name": "铂金",
+      "name_zh": "铂金",
+      "en": "Platinum",
+      "name_en": "Platinum",
+      "preset": [
+        2,
+        0,
+        5,
+        -8,
+        15,
+        8,
+        0,
+        5
+      ],
+      "params": {
+        "exposure": 2,
+        "black_point": 0,
+        "white_point": 5,
+        "contrast": -8,
+        "shadows": 15,
+        "highlights": 8,
+        "vignette": 0,
+        "grain": 5
+      },
+      "nr": 15,
+      "denoise": 15,
+      "special": null
+    },
+    {
+      "index": 6,
+      "name": "TriX",
+      "name_zh": "TriX",
+      "en": "TriX",
+      "name_en": "TriX",
+      "preset": [
+        0,
+        15,
+        5,
+        30,
+        -10,
+        10,
+        20,
+        45
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 15,
+        "white_point": 5,
+        "contrast": 30,
+        "shadows": -10,
+        "highlights": 10,
+        "vignette": 20,
+        "grain": 45
+      },
+      "nr": 30,
+      "denoise": 30,
+      "special": null
+    },
+    {
+      "index": 7,
+      "name": "D100",
+      "name_zh": "D100",
+      "en": "D100",
+      "name_en": "D100",
+      "preset": [
+        0,
+        8,
+        3,
+        18,
+        5,
+        8,
+        15,
+        12
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 8,
+        "white_point": 3,
+        "contrast": 18,
+        "shadows": 5,
+        "highlights": 8,
+        "vignette": 15,
+        "grain": 12
+      },
+      "nr": 18,
+      "denoise": 18,
+      "special": null
+    },
+    {
+      "index": 8,
+      "name": "D400",
+      "name_zh": "D400",
+      "en": "D400",
+      "name_en": "D400",
+      "preset": [
+        0,
+        12,
+        6,
+        25,
+        -5,
+        8,
+        18,
+        35
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 12,
+        "white_point": 6,
+        "contrast": 25,
+        "shadows": -5,
+        "highlights": 8,
+        "vignette": 18,
+        "grain": 35
+      },
+      "nr": 30,
+      "denoise": 30,
+      "special": null
+    },
+    {
+      "index": 9,
+      "name": "Acro",
+      "name_zh": "Acro",
+      "en": "Acro",
+      "name_en": "Acro",
+      "preset": [
+        0,
+        6,
+        4,
+        22,
+        8,
+        10,
+        12,
+        15
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 6,
+        "white_point": 4,
+        "contrast": 22,
+        "shadows": 8,
+        "highlights": 10,
+        "vignette": 12,
+        "grain": 15
+      },
+      "nr": 20,
+      "denoise": 20,
+      "special": null
+    },
+    {
+      "index": 10,
+      "name": "Noir",
+      "name_zh": "Noir",
+      "en": "Noir",
+      "name_en": "Noir",
+      "preset": [
+        -5,
+        20,
+        10,
+        40,
+        -15,
+        15,
+        45,
+        20
+      ],
+      "params": {
+        "exposure": -5,
+        "black_point": 20,
+        "white_point": 10,
+        "contrast": 40,
+        "shadows": -15,
+        "highlights": 15,
+        "vignette": 45,
+        "grain": 20
+      },
+      "nr": 40,
+      "denoise": 40,
+      "special": null
+    },
+    {
+      "index": 11,
+      "name": "森山",
+      "name_zh": "森山",
+      "en": "Moriyama",
+      "name_en": "Moriyama",
+      "preset": [
+        -8,
+        18,
+        8,
+        38,
+        -12,
+        12,
+        40,
+        55
+      ],
+      "params": {
+        "exposure": -8,
+        "black_point": 18,
+        "white_point": 8,
+        "contrast": 38,
+        "shadows": -12,
+        "highlights": 12,
+        "vignette": 40,
+        "grain": 55
+      },
+      "nr": 35,
+      "denoise": 35,
+      "special": null
+    },
+    {
+      "index": 12,
+      "name": "高调",
+      "name_zh": "高调",
+      "en": "High Key",
+      "name_en": "High Key",
+      "preset": [
+        15,
+        0,
+        0,
+        -15,
+        25,
+        0,
+        0,
+        8
+      ],
+      "params": {
+        "exposure": 15,
+        "black_point": 0,
+        "white_point": 0,
+        "contrast": -15,
+        "shadows": 25,
+        "highlights": 0,
+        "vignette": 0,
+        "grain": 8
+      },
+      "nr": 15,
+      "denoise": 15,
+      "special": null
+    },
+    {
+      "index": 13,
+      "name": "低调",
+      "name_zh": "低调",
+      "en": "Low Key",
+      "name_en": "Low Key",
+      "preset": [
+        -15,
+        5,
+        5,
+        -10,
+        -5,
+        -10,
+        15,
+        10
+      ],
+      "params": {
+        "exposure": -15,
+        "black_point": 5,
+        "white_point": 5,
+        "contrast": -10,
+        "shadows": -5,
+        "highlights": -10,
+        "vignette": 15,
+        "grain": 10
+      },
+      "nr": 38,
+      "denoise": 38,
+      "special": null
+    },
+    {
+      "index": 14,
+      "name": "雾面",
+      "name_zh": "雾面",
+      "en": "Matte",
+      "name_en": "Matte",
+      "preset": [
+        5,
+        0,
+        8,
+        -10,
+        15,
+        -5,
+        8,
+        5
+      ],
+      "params": {
+        "exposure": 5,
+        "black_point": 0,
+        "white_point": 8,
+        "contrast": -10,
+        "shadows": 15,
+        "highlights": -5,
+        "vignette": 8,
+        "grain": 5
+      },
+      "nr": 25,
+      "denoise": 25,
+      "special": null
+    },
+    {
+      "index": 15,
+      "name": "黑柔",
+      "name_zh": "黑柔",
+      "en": "Black Mist",
+      "name_en": "Black Mist",
+      "preset": [
+        5,
+        5,
+        0,
+        10,
+        10,
+        -15,
+        10,
+        8
+      ],
+      "params": {
+        "exposure": 5,
+        "black_point": 5,
+        "white_point": 0,
+        "contrast": 10,
+        "shadows": 10,
+        "highlights": -15,
+        "vignette": 10,
+        "grain": 8
+      },
+      "nr": 25,
+      "denoise": 25,
+      "special": null
+    },
+    {
+      "index": 16,
+      "name": "半调",
+      "name_zh": "半调",
+      "en": "Halftone",
+      "name_en": "Halftone",
+      "preset": [
+        0,
+        10,
+        10,
+        30,
+        0,
+        0,
+        0,
+        40
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 10,
+        "white_point": 10,
+        "contrast": 30,
+        "shadows": 0,
+        "highlights": 0,
+        "vignette": 0,
+        "grain": 40
+      },
+      "nr": 30,
+      "denoise": 30,
+      "special": null
+    },
+    {
+      "index": 17,
+      "name": "墨绘",
+      "name_zh": "墨绘",
+      "en": "Ink",
+      "name_en": "Ink",
+      "preset": [
+        -5,
+        25,
+        15,
+        45,
+        -20,
+        20,
+        20,
+        5
+      ],
+      "params": {
+        "exposure": -5,
+        "black_point": 25,
+        "white_point": 15,
+        "contrast": 45,
+        "shadows": -20,
+        "highlights": 20,
+        "vignette": 20,
+        "grain": 5
+      },
+      "nr": 35,
+      "denoise": 35,
+      "special": null
+    },
+    {
+      "index": 18,
+      "name": "底片",
+      "name_zh": "底片",
+      "en": "Negative",
+      "name_en": "Negative",
+      "preset": [
+        0,
+        12,
+        8,
+        22,
+        -8,
+        8,
+        25,
+        50
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 12,
+        "white_point": 8,
+        "contrast": 22,
+        "shadows": -8,
+        "highlights": 8,
+        "vignette": 25,
+        "grain": 50
+      },
+      "nr": 30,
+      "denoise": 30,
+      "special": null
+    },
+    {
+      "index": 19,
+      "name": "莱卡",
+      "name_zh": "莱卡",
+      "en": "Leica",
+      "name_en": "Leica",
+      "preset": [
+        0,
+        8,
+        5,
+        25,
+        8,
+        8,
+        10,
+        8
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 8,
+        "white_point": 5,
+        "contrast": 25,
+        "shadows": 8,
+        "highlights": 8,
+        "vignette": 10,
+        "grain": 8
+      },
+      "nr": 18,
+      "denoise": 18,
+      "special": null
+    },
+    {
+      "index": 20,
+      "name": "电影",
+      "name_zh": "电影",
+      "en": "Cinema",
+      "name_en": "Cinema",
+      "preset": [
+        0,
+        10,
+        5,
+        28,
+        -5,
+        10,
+        25,
+        15
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 10,
+        "white_point": 5,
+        "contrast": 28,
+        "shadows": -5,
+        "highlights": 10,
+        "vignette": 25,
+        "grain": 15
+      },
+      "nr": 30,
+      "denoise": 30,
+      "special": null
+    },
+    {
+      "index": 21,
+      "name": "水云",
+      "name_zh": "水云",
+      "en": "Mist",
+      "name_en": "Mist",
+      "preset": [
+        8,
+        12,
+        12,
+        30,
+        0,
+        0,
+        0,
+        0
+      ],
+      "params": {
+        "exposure": 8,
+        "black_point": 12,
+        "white_point": 12,
+        "contrast": 30,
+        "shadows": 0,
+        "highlights": 0,
+        "vignette": 0,
+        "grain": 0
+      },
+      "nr": 40,
+      "denoise": 40,
+      "special": null
+    },
+    {
+      "index": 22,
+      "name": "人像",
+      "name_zh": "人像",
+      "en": "Portrait",
+      "name_en": "Portrait",
+      "preset": [
+        5,
+        0,
+        4,
+        10,
+        26,
+        12,
+        0,
+        0
+      ],
+      "params": {
+        "exposure": 5,
+        "black_point": 0,
+        "white_point": 4,
+        "contrast": 10,
+        "shadows": 26,
+        "highlights": 12,
+        "vignette": 0,
+        "grain": 0
+      },
+      "nr": 28,
+      "denoise": 28,
+      "special": null
+    },
+    {
+      "index": 23,
+      "name": "白柔",
+      "name_zh": "白柔",
+      "en": "Soft White",
+      "name_en": "Soft White",
+      "preset": [
+        8,
+        0,
+        4,
+        6,
+        24,
+        20,
+        0,
+        0
+      ],
+      "params": {
+        "exposure": 8,
+        "black_point": 0,
+        "white_point": 4,
+        "contrast": 6,
+        "shadows": 24,
+        "highlights": 20,
+        "vignette": 0,
+        "grain": 0
+      },
+      "nr": 30,
+      "denoise": 30,
+      "special": null
+    },
+    {
+      "index": 24,
+      "name": "奶润",
+      "name_zh": "奶润",
+      "en": "Creamy",
+      "name_en": "Creamy",
+      "preset": [
+        4,
+        2,
+        2,
+        8,
+        22,
+        14,
+        4,
+        8
+      ],
+      "params": {
+        "exposure": 4,
+        "black_point": 2,
+        "white_point": 2,
+        "contrast": 8,
+        "shadows": 22,
+        "highlights": 14,
+        "vignette": 4,
+        "grain": 8
+      },
+      "nr": 24,
+      "denoise": 24,
+      "special": null
+    },
+    {
+      "index": 25,
+      "name": "暗人像",
+      "name_zh": "暗人像",
+      "en": "Dark Portrait",
+      "name_en": "Dark Portrait",
+      "preset": [
+        -4,
+        6,
+        4,
+        18,
+        8,
+        10,
+        14,
+        6
+      ],
+      "params": {
+        "exposure": -4,
+        "black_point": 6,
+        "white_point": 4,
+        "contrast": 18,
+        "shadows": 8,
+        "highlights": 10,
+        "vignette": 14,
+        "grain": 6
+      },
+      "nr": 20,
+      "denoise": 20,
+      "special": null
+    },
+    {
+      "index": 26,
+      "name": "版画",
+      "name_zh": "版画",
+      "en": "Woodcut",
+      "name_en": "Woodcut",
+      "preset": [
+        0,
+        25,
+        20,
+        60,
+        -30,
+        5,
+        0,
+        0
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 25,
+        "white_point": 20,
+        "contrast": 60,
+        "shadows": -30,
+        "highlights": 5,
+        "vignette": 0,
+        "grain": 0
+      },
+      "nr": 10,
+      "denoise": 10,
+      "special": null
+    },
+    {
+      "index": 27,
+      "name": "丝绒",
+      "name_zh": "丝绒",
+      "en": "Velvet",
+      "name_en": "Velvet",
+      "preset": [
+        -2,
+        12,
+        2,
+        16,
+        -10,
+        12,
+        0,
+        14
+      ],
+      "params": {
+        "exposure": -2,
+        "black_point": 12,
+        "white_point": 2,
+        "contrast": 16,
+        "shadows": -10,
+        "highlights": 12,
+        "vignette": 0,
+        "grain": 14
+      },
+      "nr": 20,
+      "denoise": 20,
+      "special": null
+    },
+    {
+      "index": 28,
+      "name": "建筑",
+      "name_zh": "建筑",
+      "en": "Architecture",
+      "name_en": "Architecture",
+      "preset": [
+        0,
+        5,
+        3,
+        28,
+        -3,
+        5,
+        12,
+        8
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 5,
+        "white_point": 3,
+        "contrast": 28,
+        "shadows": -3,
+        "highlights": 5,
+        "vignette": 12,
+        "grain": 8
+      },
+      "nr": 15,
+      "denoise": 15,
+      "special": null
+    }
+  ],
+  "looks": [
+    {
+      "index": 0,
+      "name": "极速",
+      "name_zh": "极速",
+      "en": "Turbo",
+      "name_en": "Turbo",
+      "preset": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 0,
+        "white_point": 0,
+        "contrast": 0,
+        "shadows": 0,
+        "highlights": 0,
+        "vignette": 0,
+        "grain": 0
+      },
+      "nr": 0,
+      "denoise": 0,
+      "special": null
+    },
+    {
+      "index": 1,
+      "name": "标准",
+      "name_zh": "标准",
+      "en": "Standard",
+      "name_en": "Standard",
+      "preset": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 0,
+        "white_point": 0,
+        "contrast": 0,
+        "shadows": 0,
+        "highlights": 0,
+        "vignette": 0,
+        "grain": 0
+      },
+      "nr": 22,
+      "denoise": 22,
+      "special": null
+    },
+    {
+      "index": 2,
+      "name": "高反差",
+      "name_zh": "高反差",
+      "en": "High Contrast",
+      "name_en": "High Contrast",
+      "preset": [
+        0,
+        10,
+        8,
+        35,
+        0,
+        0,
+        25,
+        12
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 10,
+        "white_point": 8,
+        "contrast": 35,
+        "shadows": 0,
+        "highlights": 0,
+        "vignette": 25,
+        "grain": 12
+      },
+      "nr": 35,
+      "denoise": 35,
+      "special": null
+    },
+    {
+      "index": 3,
+      "name": "银盐",
+      "name_zh": "银盐",
+      "en": "Silver",
+      "name_en": "Silver",
+      "preset": [
+        3,
+        4,
+        0,
+        8,
+        18,
+        22,
+        20,
+        48
+      ],
+      "params": {
+        "exposure": 3,
+        "black_point": 4,
+        "white_point": 0,
+        "contrast": 8,
+        "shadows": 18,
+        "highlights": 22,
+        "vignette": 20,
+        "grain": 48
+      },
+      "nr": 24,
+      "denoise": 24,
+      "special": "film"
+    },
+    {
+      "index": 4,
+      "name": "柔焦",
+      "name_zh": "柔焦",
+      "en": "Soft Focus",
+      "name_en": "Soft Focus",
+      "preset": [
+        10,
+        0,
+        10,
+        0,
+        40,
+        0,
+        5,
+        6
+      ],
+      "params": {
+        "exposure": 10,
+        "black_point": 0,
+        "white_point": 10,
+        "contrast": 0,
+        "shadows": 40,
+        "highlights": 0,
+        "vignette": 5,
+        "grain": 6
+      },
+      "nr": 18,
+      "denoise": 18,
+      "special": null
+    },
+    {
+      "index": 5,
+      "name": "铂金",
+      "name_zh": "铂金",
+      "en": "Platinum",
+      "name_en": "Platinum",
+      "preset": [
+        2,
+        0,
+        5,
+        -8,
+        15,
+        8,
+        0,
+        5
+      ],
+      "params": {
+        "exposure": 2,
+        "black_point": 0,
+        "white_point": 5,
+        "contrast": -8,
+        "shadows": 15,
+        "highlights": 8,
+        "vignette": 0,
+        "grain": 5
+      },
+      "nr": 15,
+      "denoise": 15,
+      "special": null
+    },
+    {
+      "index": 6,
+      "name": "TriX",
+      "name_zh": "TriX",
+      "en": "TriX",
+      "name_en": "TriX",
+      "preset": [
+        0,
+        15,
+        5,
+        30,
+        -10,
+        10,
+        20,
+        45
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 15,
+        "white_point": 5,
+        "contrast": 30,
+        "shadows": -10,
+        "highlights": 10,
+        "vignette": 20,
+        "grain": 45
+      },
+      "nr": 30,
+      "denoise": 30,
+      "special": null
+    },
+    {
+      "index": 7,
+      "name": "D100",
+      "name_zh": "D100",
+      "en": "D100",
+      "name_en": "D100",
+      "preset": [
+        0,
+        8,
+        3,
+        18,
+        5,
+        8,
+        15,
+        12
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 8,
+        "white_point": 3,
+        "contrast": 18,
+        "shadows": 5,
+        "highlights": 8,
+        "vignette": 15,
+        "grain": 12
+      },
+      "nr": 18,
+      "denoise": 18,
+      "special": null
+    },
+    {
+      "index": 8,
+      "name": "D400",
+      "name_zh": "D400",
+      "en": "D400",
+      "name_en": "D400",
+      "preset": [
+        0,
+        12,
+        6,
+        25,
+        -5,
+        8,
+        18,
+        35
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 12,
+        "white_point": 6,
+        "contrast": 25,
+        "shadows": -5,
+        "highlights": 8,
+        "vignette": 18,
+        "grain": 35
+      },
+      "nr": 30,
+      "denoise": 30,
+      "special": null
+    },
+    {
+      "index": 9,
+      "name": "Acro",
+      "name_zh": "Acro",
+      "en": "Acro",
+      "name_en": "Acro",
+      "preset": [
+        0,
+        6,
+        4,
+        22,
+        8,
+        10,
+        12,
+        15
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 6,
+        "white_point": 4,
+        "contrast": 22,
+        "shadows": 8,
+        "highlights": 10,
+        "vignette": 12,
+        "grain": 15
+      },
+      "nr": 20,
+      "denoise": 20,
+      "special": null
+    },
+    {
+      "index": 10,
+      "name": "Noir",
+      "name_zh": "Noir",
+      "en": "Noir",
+      "name_en": "Noir",
+      "preset": [
+        -5,
+        20,
+        10,
+        40,
+        -15,
+        15,
+        45,
+        20
+      ],
+      "params": {
+        "exposure": -5,
+        "black_point": 20,
+        "white_point": 10,
+        "contrast": 40,
+        "shadows": -15,
+        "highlights": 15,
+        "vignette": 45,
+        "grain": 20
+      },
+      "nr": 40,
+      "denoise": 40,
+      "special": null
+    },
+    {
+      "index": 11,
+      "name": "森山",
+      "name_zh": "森山",
+      "en": "Moriyama",
+      "name_en": "Moriyama",
+      "preset": [
+        -8,
+        18,
+        8,
+        38,
+        -12,
+        12,
+        40,
+        55
+      ],
+      "params": {
+        "exposure": -8,
+        "black_point": 18,
+        "white_point": 8,
+        "contrast": 38,
+        "shadows": -12,
+        "highlights": 12,
+        "vignette": 40,
+        "grain": 55
+      },
+      "nr": 35,
+      "denoise": 35,
+      "special": null
+    },
+    {
+      "index": 12,
+      "name": "高调",
+      "name_zh": "高调",
+      "en": "High Key",
+      "name_en": "High Key",
+      "preset": [
+        15,
+        0,
+        0,
+        -15,
+        25,
+        0,
+        0,
+        8
+      ],
+      "params": {
+        "exposure": 15,
+        "black_point": 0,
+        "white_point": 0,
+        "contrast": -15,
+        "shadows": 25,
+        "highlights": 0,
+        "vignette": 0,
+        "grain": 8
+      },
+      "nr": 15,
+      "denoise": 15,
+      "special": null
+    },
+    {
+      "index": 13,
+      "name": "低调",
+      "name_zh": "低调",
+      "en": "Low Key",
+      "name_en": "Low Key",
+      "preset": [
+        -15,
+        5,
+        5,
+        -10,
+        -5,
+        -10,
+        15,
+        10
+      ],
+      "params": {
+        "exposure": -15,
+        "black_point": 5,
+        "white_point": 5,
+        "contrast": -10,
+        "shadows": -5,
+        "highlights": -10,
+        "vignette": 15,
+        "grain": 10
+      },
+      "nr": 38,
+      "denoise": 38,
+      "special": null
+    },
+    {
+      "index": 14,
+      "name": "雾面",
+      "name_zh": "雾面",
+      "en": "Matte",
+      "name_en": "Matte",
+      "preset": [
+        5,
+        0,
+        8,
+        -10,
+        15,
+        -5,
+        8,
+        5
+      ],
+      "params": {
+        "exposure": 5,
+        "black_point": 0,
+        "white_point": 8,
+        "contrast": -10,
+        "shadows": 15,
+        "highlights": -5,
+        "vignette": 8,
+        "grain": 5
+      },
+      "nr": 25,
+      "denoise": 25,
+      "special": null
+    },
+    {
+      "index": 15,
+      "name": "黑柔",
+      "name_zh": "黑柔",
+      "en": "Black Mist",
+      "name_en": "Black Mist",
+      "preset": [
+        5,
+        5,
+        0,
+        10,
+        10,
+        -15,
+        10,
+        8
+      ],
+      "params": {
+        "exposure": 5,
+        "black_point": 5,
+        "white_point": 0,
+        "contrast": 10,
+        "shadows": 10,
+        "highlights": -15,
+        "vignette": 10,
+        "grain": 8
+      },
+      "nr": 25,
+      "denoise": 25,
+      "special": null
+    },
+    {
+      "index": 16,
+      "name": "半调",
+      "name_zh": "半调",
+      "en": "Halftone",
+      "name_en": "Halftone",
+      "preset": [
+        0,
+        10,
+        10,
+        30,
+        0,
+        0,
+        0,
+        40
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 10,
+        "white_point": 10,
+        "contrast": 30,
+        "shadows": 0,
+        "highlights": 0,
+        "vignette": 0,
+        "grain": 40
+      },
+      "nr": 30,
+      "denoise": 30,
+      "special": null
+    },
+    {
+      "index": 17,
+      "name": "墨绘",
+      "name_zh": "墨绘",
+      "en": "Ink",
+      "name_en": "Ink",
+      "preset": [
+        -5,
+        25,
+        15,
+        45,
+        -20,
+        20,
+        20,
+        5
+      ],
+      "params": {
+        "exposure": -5,
+        "black_point": 25,
+        "white_point": 15,
+        "contrast": 45,
+        "shadows": -20,
+        "highlights": 20,
+        "vignette": 20,
+        "grain": 5
+      },
+      "nr": 35,
+      "denoise": 35,
+      "special": null
+    },
+    {
+      "index": 18,
+      "name": "底片",
+      "name_zh": "底片",
+      "en": "Negative",
+      "name_en": "Negative",
+      "preset": [
+        0,
+        12,
+        8,
+        22,
+        -8,
+        8,
+        25,
+        50
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 12,
+        "white_point": 8,
+        "contrast": 22,
+        "shadows": -8,
+        "highlights": 8,
+        "vignette": 25,
+        "grain": 50
+      },
+      "nr": 30,
+      "denoise": 30,
+      "special": null
+    },
+    {
+      "index": 19,
+      "name": "莱卡",
+      "name_zh": "莱卡",
+      "en": "Leica",
+      "name_en": "Leica",
+      "preset": [
+        0,
+        8,
+        5,
+        25,
+        8,
+        8,
+        10,
+        8
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 8,
+        "white_point": 5,
+        "contrast": 25,
+        "shadows": 8,
+        "highlights": 8,
+        "vignette": 10,
+        "grain": 8
+      },
+      "nr": 18,
+      "denoise": 18,
+      "special": null
+    },
+    {
+      "index": 20,
+      "name": "电影",
+      "name_zh": "电影",
+      "en": "Cinema",
+      "name_en": "Cinema",
+      "preset": [
+        0,
+        10,
+        5,
+        28,
+        -5,
+        10,
+        25,
+        15
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 10,
+        "white_point": 5,
+        "contrast": 28,
+        "shadows": -5,
+        "highlights": 10,
+        "vignette": 25,
+        "grain": 15
+      },
+      "nr": 30,
+      "denoise": 30,
+      "special": null
+    },
+    {
+      "index": 21,
+      "name": "水云",
+      "name_zh": "水云",
+      "en": "Mist",
+      "name_en": "Mist",
+      "preset": [
+        8,
+        12,
+        12,
+        30,
+        0,
+        0,
+        0,
+        0
+      ],
+      "params": {
+        "exposure": 8,
+        "black_point": 12,
+        "white_point": 12,
+        "contrast": 30,
+        "shadows": 0,
+        "highlights": 0,
+        "vignette": 0,
+        "grain": 0
+      },
+      "nr": 40,
+      "denoise": 40,
+      "special": null
+    },
+    {
+      "index": 22,
+      "name": "人像",
+      "name_zh": "人像",
+      "en": "Portrait",
+      "name_en": "Portrait",
+      "preset": [
+        5,
+        0,
+        4,
+        10,
+        26,
+        12,
+        0,
+        0
+      ],
+      "params": {
+        "exposure": 5,
+        "black_point": 0,
+        "white_point": 4,
+        "contrast": 10,
+        "shadows": 26,
+        "highlights": 12,
+        "vignette": 0,
+        "grain": 0
+      },
+      "nr": 28,
+      "denoise": 28,
+      "special": null
+    },
+    {
+      "index": 23,
+      "name": "白柔",
+      "name_zh": "白柔",
+      "en": "Soft White",
+      "name_en": "Soft White",
+      "preset": [
+        8,
+        0,
+        4,
+        6,
+        24,
+        20,
+        0,
+        0
+      ],
+      "params": {
+        "exposure": 8,
+        "black_point": 0,
+        "white_point": 4,
+        "contrast": 6,
+        "shadows": 24,
+        "highlights": 20,
+        "vignette": 0,
+        "grain": 0
+      },
+      "nr": 30,
+      "denoise": 30,
+      "special": null
+    },
+    {
+      "index": 24,
+      "name": "奶润",
+      "name_zh": "奶润",
+      "en": "Creamy",
+      "name_en": "Creamy",
+      "preset": [
+        4,
+        2,
+        2,
+        8,
+        22,
+        14,
+        4,
+        8
+      ],
+      "params": {
+        "exposure": 4,
+        "black_point": 2,
+        "white_point": 2,
+        "contrast": 8,
+        "shadows": 22,
+        "highlights": 14,
+        "vignette": 4,
+        "grain": 8
+      },
+      "nr": 24,
+      "denoise": 24,
+      "special": null
+    },
+    {
+      "index": 25,
+      "name": "暗人像",
+      "name_zh": "暗人像",
+      "en": "Dark Portrait",
+      "name_en": "Dark Portrait",
+      "preset": [
+        -4,
+        6,
+        4,
+        18,
+        8,
+        10,
+        14,
+        6
+      ],
+      "params": {
+        "exposure": -4,
+        "black_point": 6,
+        "white_point": 4,
+        "contrast": 18,
+        "shadows": 8,
+        "highlights": 10,
+        "vignette": 14,
+        "grain": 6
+      },
+      "nr": 20,
+      "denoise": 20,
+      "special": null
+    },
+    {
+      "index": 26,
+      "name": "版画",
+      "name_zh": "版画",
+      "en": "Woodcut",
+      "name_en": "Woodcut",
+      "preset": [
+        0,
+        25,
+        20,
+        60,
+        -30,
+        5,
+        0,
+        0
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 25,
+        "white_point": 20,
+        "contrast": 60,
+        "shadows": -30,
+        "highlights": 5,
+        "vignette": 0,
+        "grain": 0
+      },
+      "nr": 10,
+      "denoise": 10,
+      "special": null
+    },
+    {
+      "index": 27,
+      "name": "丝绒",
+      "name_zh": "丝绒",
+      "en": "Velvet",
+      "name_en": "Velvet",
+      "preset": [
+        -2,
+        12,
+        2,
+        16,
+        -10,
+        12,
+        0,
+        14
+      ],
+      "params": {
+        "exposure": -2,
+        "black_point": 12,
+        "white_point": 2,
+        "contrast": 16,
+        "shadows": -10,
+        "highlights": 12,
+        "vignette": 0,
+        "grain": 14
+      },
+      "nr": 20,
+      "denoise": 20,
+      "special": null
+    },
+    {
+      "index": 28,
+      "name": "建筑",
+      "name_zh": "建筑",
+      "en": "Architecture",
+      "name_en": "Architecture",
+      "preset": [
+        0,
+        5,
+        3,
+        28,
+        -3,
+        5,
+        12,
+        8
+      ],
+      "params": {
+        "exposure": 0,
+        "black_point": 5,
+        "white_point": 3,
+        "contrast": 28,
+        "shadows": -3,
+        "highlights": 5,
+        "vignette": 12,
+        "grain": 8
+      },
+      "nr": 15,
+      "denoise": 15,
+      "special": null
+    }
+  ],
+  "gamma_presets": {
+    "sRGB 标准": [
+      2.222,
+      4.5
+    ],
+    "纯伽马 2.2": [
+      2.2,
+      0.0
+    ],
+    "纯伽马 1.8 (柔和)": [
+      1.8,
+      0.0
+    ],
+    "纯伽马 2.4 (稍硬)": [
+      2.4,
+      0.0
+    ],
+    "线性 1.0": [
+      1.0,
+      0.0
+    ],
+    "低反差 1.5": [
+      1.5,
+      0.0
+    ],
+    "高反差 2.8": [
+      2.8,
+      0.0
+    ]
+  },
+  "lighting_modes": [
+    "关闭",
+    "直闪",
+    "左侧光",
+    "右侧光",
+    "伦勃朗",
+    "蝴蝶光",
+    "轮廓光",
+    "底光"
+  ],
+  "lighting_names": [
+    "关闭",
+    "直闪",
+    "左侧光",
+    "右侧光",
+    "伦勃朗",
+    "蝴蝶光",
+    "轮廓光",
+    "底光"
+  ],
+  "raw_extensions": [
+    ".3fr",
+    ".arw",
+    ".bay",
+    ".crw",
+    ".cr2",
+    ".cr3",
+    ".cap",
+    ".dcs",
+    ".dcr",
+    ".dng",
+    ".drf",
+    ".eip",
+    ".erf",
+    ".fff",
+    ".iiq",
+    ".k25",
+    ".kdc",
+    ".mdc",
+    ".mef",
+    ".mos",
+    ".mrw",
+    ".nef",
+    ".nrw",
+    ".orf",
+    ".pef",
+    ".ptx",
+    ".pxn",
+    ".r3d",
+    ".raf",
+    ".raw",
+    ".rwl",
+    ".rw2",
+    ".sr2",
+    ".srf",
+    ".srw",
+    ".x3f"
+  ],
+  "denoised_marker": "MONO-DENOISED",
+  "is_mac": true
+}

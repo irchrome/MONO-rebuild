@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mono-rebuild"
+version = "0.1.0"
+description = "Clean-room B&W RAW processor & Tkinter desktop UI"
+readme = "PROGRESS.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "pillow>=11.0",
+    "rawpy==0.27.1",
+]
+
+[project.scripts]
+mono-cli = "mono_headless.cli:main"
+mono-ui = "mono_ui.app:main"
+
+[tool.setuptools.packages.find]
+include = ["mono_headless*", "mono_ui*"]
