@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "consumer": "mono-rebuild",
-  "hub_commit": "6c2f611e98aea245f594067c64c1ffd178abe952",
+  "hub_commit": "c23dbbb28809f69d33910e7bf378e55413326023",
   "clean_room": false,
-  "generated_at": "2026-11-25T23:30:06+00:00",
+  "generated_at": "2026-11-25T23:40:53+00:00",
   "recipe_count": 7,
   "skipped_recipes": {
     "core-rb-swap": "non_mono_family",
