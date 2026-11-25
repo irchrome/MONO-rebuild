@@ -1,0 +1,127 @@
+{
+  "_generated_from": "ir-profiles-hub",
+  "recipes": [
+    {
+      "id": "core-mono-red",
+      "name": "IR Mono Red Channel",
+      "description": "Black and white from the red channel only, where infrared is strongest.",
+      "ops": [
+        {
+          "op": "mono",
+          "weights": [
+            100,
+            0,
+            0
+          ]
+        }
+      ],
+      "filters": [
+        "720",
+        "760",
+        "830",
+        "850",
+        "1000"
+      ]
+    },
+    {
+      "id": "course-mono-swap",
+      "name": "IR Mono Swap BW",
+      "description": "Black and white built mostly from the blue channel with a little green and negative red, so the original blues end up brightest after a swap-style conversion. Method from a purchased IR course, measured from its LUT.",
+      "ops": [
+        {
+          "op": "mono",
+          "weights": [
+            -35,
+            25,
+            110
+          ]
+        }
+      ],
+      "filters": [
+        "590",
+        "665",
+        "720"
+      ]
+    },
+    {
+      "id": "panel-bw-green",
+      "name": "IR Mono Green Filter",
+      "description": "Black and white from the green channel. From the course's Photoshop panel.",
+      "ops": [
+        {
+          "op": "mono",
+          "weights": [
+            0,
+            100,
+            0
+          ]
+        }
+      ],
+      "filters": []
+    },
+    {
+      "id": "panel-bw-blue",
+      "name": "IR Mono Blue Filter",
+      "description": "Black and white from the blue channel. From the course's Photoshop panel.",
+      "ops": [
+        {
+          "op": "mono",
+          "weights": [
+            0,
+            0,
+            100
+          ]
+        }
+      ],
+      "filters": []
+    },
+    {
+      "id": "panel-bw-yellow",
+      "name": "IR Mono Yellow Filter",
+      "description": "Black and white from a third red, two thirds green. From the course's Photoshop panel.",
+      "ops": [
+        {
+          "op": "mono",
+          "weights": [
+            34,
+            66,
+            0
+          ]
+        }
+      ],
+      "filters": []
+    },
+    {
+      "id": "panel-bw-orange",
+      "name": "IR Mono Orange Filter",
+      "description": "Black and white from equal red and green. From the course's Photoshop panel.",
+      "ops": [
+        {
+          "op": "mono",
+          "weights": [
+            50,
+            50,
+            0
+          ]
+        }
+      ],
+      "filters": []
+    },
+    {
+      "id": "panel-bw-ir",
+      "name": "IR Mono IR Filter",
+      "description": "High-contrast black and white: doubled green minus red and blue. From the course's Photoshop panel.",
+      "ops": [
+        {
+          "op": "mono",
+          "weights": [
+            -70,
+            200,
+            -30
+          ]
+        }
+      ],
+      "filters": []
+    }
+  ]
+}

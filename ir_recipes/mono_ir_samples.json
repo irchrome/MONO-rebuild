@@ -1,0 +1,96 @@
+{
+  "_generated_from": "ir-profiles-hub",
+  "samples": [
+    {
+      "id": "nikonzf-720-dsc5987",
+      "file": "DSC_5987.NEF",
+      "vendor": "Nikon",
+      "camera": "Nikon Z f",
+      "filter": "720"
+    },
+    {
+      "id": "z5ii-720-dsc2286",
+      "file": "DSC_2286.dng",
+      "vendor": "Nikon",
+      "camera": "Nikon Z 5 2",
+      "filter": "720",
+      "corpus": "Z5II/720",
+      "filter_note": "Hoya 720",
+      "notes": "Nikon Z5II, modified camera"
+    },
+    {
+      "id": "z5ii-720-dsc2298",
+      "file": "DSC_2298.dng",
+      "vendor": "Nikon",
+      "camera": "Nikon Z 5 2",
+      "filter": "720",
+      "corpus": "Z5II/720",
+      "filter_note": "Hoya 720",
+      "notes": "Nikon Z5II, modified camera"
+    },
+    {
+      "id": "nikonzf-742-dsc6809",
+      "file": "DSC_6809.nef",
+      "vendor": "Nikon",
+      "camera": "Nikon Z f",
+      "filter": "742",
+      "corpus": "Zf/742"
+    },
+    {
+      "id": "gfx50s2-700-dscf1479",
+      "file": "20260102-DSCF1479.raf",
+      "vendor": "Fujifilm",
+      "camera": "Fujifilm GFX 50S II",
+      "filter": "700",
+      "corpus": "GFX50sii/700"
+    },
+    {
+      "id": "xs20-720-dscf5924",
+      "file": "DSCF5924.RAF",
+      "vendor": "Fujifilm",
+      "camera": "Fujifilm X-S20",
+      "filter": "720",
+      "filter_note": "Hoya 720",
+      "notes": "Camera not modified. The RAF is not in _IR-raw-corpus (only renders, spike-1); named in testing/filter-sets.json."
+    },
+    {
+      "id": "xs20-720-dscf5941",
+      "file": "DSCF5941.RAF",
+      "vendor": "Fujifilm",
+      "camera": "Fujifilm X-S20",
+      "filter": "720",
+      "filter_note": "Hoya 720",
+      "notes": "Camera not modified. The RAF is not in _IR-raw-corpus (only renders, spike-1); named in testing/filter-sets.json."
+    },
+    {
+      "id": "em1m2-p9020022",
+      "file": "P9020022.ORF",
+      "vendor": "Olympus",
+      "camera": "Olympus E-M1 Mark II",
+      "filter": "720",
+      "corpus": "samples-from-pictures",
+      "notes": "E-M1 Mark II Super Blue, Saigon 2026. Filter stated by the owner 2026-11-11 (the corpus note of 2026-11-01 said unknown).",
+      "filter_note": "Hoya R72"
+    },
+    {
+      "id": "em1m2-p9030054",
+      "file": "P9030054.ORF",
+      "vendor": "Olympus",
+      "camera": "Olympus E-M1 Mark II",
+      "filter": "720",
+      "corpus": "samples-from-pictures",
+      "notes": "E-M1 Mark II Super Blue, Saigon 2026. Filter stated by the owner 2026-11-11 (the corpus note of 2026-11-01 said unknown).",
+      "filter_note": "Hoya R72"
+    },
+    {
+      "id": "em1m2-pa160388",
+      "file": "PA160388.ORF",
+      "vendor": "Olympus",
+      "camera": "Olympus E-M1 Mark II",
+      "filter": "720",
+      "corpus": "samples-from-pictures",
+      "notes": "E-M1 Mark II Super Blue, Saigon 2026. Filter stated by the owner 2026-11-11 (the corpus note of 2026-11-01 said unknown).",
+      "filter_note": "Hoya R72"
+    }
+  ]
+}
