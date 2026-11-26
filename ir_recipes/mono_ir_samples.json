@@ -51,7 +51,7 @@
       "camera": "Fujifilm X-S20",
       "filter": "720",
       "filter_note": "Hoya 720",
-      "notes": "Camera not modified. The RAF is not in _IR-raw-corpus (only renders, spike-1); named in testing/filter-sets.json."
+      "notes": "Camera not modified. Named in testing/filter-sets.json; RAF restored to _IR-raw-corpus (2026-11-26)."
     },
     {
       "id": "xs20-720-dscf5941",
@@ -60,7 +60,7 @@
       "camera": "Fujifilm X-S20",
       "filter": "720",
       "filter_note": "Hoya 720",
-      "notes": "Camera not modified. The RAF is not in _IR-raw-corpus (only renders, spike-1); named in testing/filter-sets.json."
+      "notes": "Camera not modified. Named in testing/filter-sets.json; RAF restored to _IR-raw-corpus (2026-11-26)."
     },
     {
       "id": "em1m2-p9020022",
