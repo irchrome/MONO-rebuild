@@ -91,6 +91,157 @@
       "corpus": "samples-from-pictures",
       "notes": "E-M1 Mark II Super Blue, Saigon 2026. Filter stated by the owner 2026-11-11 (the corpus note of 2026-11-01 said unknown).",
       "filter_note": "Hoya R72"
+    },
+    {
+      "id": "nikonzf-742-dsc6673",
+      "file": "DSC_6673.NEF",
+      "vendor": "Nikon",
+      "camera": "Nikon Z f",
+      "filter": "742",
+      "corpus": "Zf/742",
+      "filter_note": "Astronomik ProPlanet 742",
+      "notes": "2026-01-29 urban neutrals (white buildings, truck) + cobalt sky. Selected from Lightroom Cloud archive (owner confirmed 2026-11-27; Nikon Z f sold)."
+    },
+    {
+      "id": "nikonzf-742-dsc6794",
+      "file": "DSC_6794.NEF",
+      "vendor": "Nikon",
+      "camera": "Nikon Z f",
+      "filter": "742",
+      "corpus": "Zf/742",
+      "filter_note": "Astronomik ProPlanet 742",
+      "notes": "2026-01-30 (same shoot as DSC_6809): sunlit white trees + blue sky + building facade. Owner confirmed 2026-11-27."
+    },
+    {
+      "id": "nikonzf-742-dsc6945",
+      "file": "DSC_6945.NEF",
+      "vendor": "Nikon",
+      "camera": "Nikon Z f",
+      "filter": "742",
+      "corpus": "Zf/742",
+      "filter_note": "Astronomik ProPlanet 742",
+      "notes": "2026-01-30 coastal trees + dark sea + sky (85mm f/8). Owner confirmed 2026-11-27."
+    },
+    {
+      "id": "nikonzf-742-dsc7053",
+      "file": "DSC_7053.NEF",
+      "vendor": "Nikon",
+      "camera": "Nikon Z f",
+      "filter": "742",
+      "corpus": "Zf/742",
+      "filter_note": "Astronomik ProPlanet 742",
+      "notes": "2026-01-31 sunlit trees + sky + path (VR 28-60mm). Owner confirmed 2026-11-27."
+    },
+    {
+      "id": "nikonzf-742-dsc7646",
+      "file": "DSC_7646.NEF",
+      "vendor": "Nikon",
+      "camera": "Nikon Z f",
+      "filter": "742",
+      "corpus": "Zf/742",
+      "dcp": "Infrared Temp -50",
+      "filter_note": "Astronomik ProPlanet 742",
+      "notes": "2026-02-05 mountains + lake + white frame neutral + foliage + sky. Owner confirmed 2026-11-27."
+    },
+    {
+      "id": "nikonzf-742-dsc7691",
+      "file": "DSC_7691.NEF",
+      "vendor": "Nikon",
+      "camera": "Nikon Z f",
+      "filter": "742",
+      "corpus": "Zf/742",
+      "filter_note": "Astronomik ProPlanet 742",
+      "notes": "2026-02-05 open sky + sunlit white trees + grey architectural pavilion. Owner confirmed 2026-11-27."
+    },
+    {
+      "id": "nikonzf-742-dsc8473",
+      "file": "DSC_8473.NEF",
+      "vendor": "Nikon",
+      "camera": "Nikon Z f",
+      "filter": "742",
+      "corpus": "Zf/742",
+      "filter_note": "Astronomik ProPlanet 742",
+      "notes": "2026-02-22 avenue + skyscrapers + clear sky + white street foliage (neutral asphalt/buildings test). Owner confirmed 2026-11-27."
+    },
+    {
+      "id": "nikonzf-742-dsc8539",
+      "file": "DSC_8539.NEF",
+      "vendor": "Nikon",
+      "camera": "Nikon Z f",
+      "filter": "742",
+      "corpus": "Zf/742",
+      "filter_note": "Astronomik ProPlanet 742",
+      "notes": "2026-02-22 dramatic clouds + white foliage + concrete architecture. Owner confirmed 2026-11-27."
+    },
+    {
+      "id": "nikonzf-742-dsc9251",
+      "file": "DSC_9251.NEF",
+      "vendor": "Nikon",
+      "camera": "Nikon Z f",
+      "filter": "742",
+      "corpus": "Zf/742",
+      "filter_note": "Astronomik ProPlanet 742",
+      "notes": "2026-03-01 person + train car + bright foliage + deep blue sky. Owner confirmed 2026-11-27."
+    },
+    {
+      "id": "nikonzf-742-dsc9452",
+      "file": "DSC_9452.NEF",
+      "vendor": "Nikon",
+      "camera": "Nikon Z f",
+      "filter": "742",
+      "corpus": "Zf/742",
+      "filter_note": "Astronomik ProPlanet 742",
+      "notes": "2026-03-01 temple + sunlit white foliage + blue sky with clouds. Owner confirmed 2026-11-27."
+    },
+    {
+      "id": "nikonzf-742-20250802-dsc3423",
+      "file": "20250802-DSC_3423.NEF",
+      "vendor": "Nikon",
+      "camera": "Nikon Z f",
+      "filter": "742",
+      "corpus": "Zf/742",
+      "filter_note": "Astronomik ProPlanet 742",
+      "notes": "2025-08-02 brutalist concrete pavilion + deep blue sky + white foliage (downloaded from Lightroom Cloud). Owner confirmed 2026-11-27."
+    },
+    {
+      "id": "nikonzf-742-20251011-dsc5323",
+      "file": "20251011-DSC_5323.NEF",
+      "vendor": "Nikon",
+      "camera": "Nikon Z f",
+      "filter": "742",
+      "corpus": "Zf/742",
+      "filter_note": "Astronomik ProPlanet 742",
+      "notes": "2025-10-11 stone wall/ruins + blue sky + distant hills (downloaded from Lightroom Cloud). Owner confirmed 2026-11-27."
+    },
+    {
+      "id": "nikonzf-742-20251011-dsc5452",
+      "file": "20251011-DSC_5452.NEF",
+      "vendor": "Nikon",
+      "camera": "Nikon Z f",
+      "filter": "742",
+      "corpus": "Zf/742",
+      "filter_note": "Astronomik ProPlanet 742",
+      "notes": "2025-10-11 neutral stone statue + bright cream-white trees + dark sky (downloaded from Lightroom Cloud). Owner confirmed 2026-11-27."
+    },
+    {
+      "id": "nikonzf-742-20251027-dsc6110",
+      "file": "20251027-DSC_6110.NEF",
+      "vendor": "Nikon",
+      "camera": "Nikon Z f",
+      "filter": "742",
+      "corpus": "Zf/742",
+      "filter_note": "Astronomik ProPlanet 742",
+      "notes": "2025-10-27 city bridge + river + hot air balloon + clouds + white foliage (downloaded from Lightroom Cloud). Owner confirmed 2026-11-27."
+    },
+    {
+      "id": "nikonzf-850-20251027-dsc6056",
+      "file": "20251027-DSC_6056.NEF",
+      "vendor": "Nikon",
+      "camera": "Nikon Z f",
+      "filter": "850",
+      "corpus": "Zf/850",
+      "filter_note": "850 nm / IR Mono",
+      "notes": "2025-10-27 monochrome IR skyline + hot air balloon + bright foliage (downloaded from Lightroom Cloud; for MONO-rebuild & B&W IR recipes). Owner confirmed 2026-11-27."
     }
   ]
 }

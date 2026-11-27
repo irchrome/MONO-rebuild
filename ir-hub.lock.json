@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "consumer": "mono-rebuild",
-  "hub_commit": "be5b9d9928c790dc134f6b45d57a38b0905a6a80",
+  "hub_commit": "08b585d15406b2a9958a3dd03ee381d4588c2d81",
   "clean_room": false,
-  "generated_at": "2026-11-26T08:44:58+00:00",
+  "generated_at": "2026-11-27T17:07:51+00:00",
   "recipe_count": 7,
   "skipped_recipes": {
     "core-rb-swap": "non_mono_family",
@@ -130,6 +130,6 @@
   },
   "files": {
     "ir_recipes/mono_ir_recipes.json": "a44a273bd0df6ce35f066a305cd2e59cb0a52794a0e3499e8234bac1c8a3d953",
-    "ir_recipes/mono_ir_samples.json": "4ada7d8f69628f7f6c3760885f4fa0ab4ae88c101ddc06de01f12ba2da8facc1"
+    "ir_recipes/mono_ir_samples.json": "66e79cab3f50cec9841f83d4b6b7aabb056c6f5eade4fb83db1ab992c9842d4a"
   }
 }
