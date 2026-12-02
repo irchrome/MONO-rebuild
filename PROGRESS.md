@@ -146,3 +146,29 @@ Regression tests re-run after all edits:
 - **Packaging & GitHub setup**:
   - Updated `mono_headless/look.py` for PyInstaller `_MEIPASS` resource resolution, added `mono_ui/launcher.py`, `tools/build_app.py`, `pyproject.toml`, and `.gitignore`.
   - Built standalone `dist/MONO.app` (PyInstaller 6.22.3, Python 3.11.15 + Tcl/Tk 9.0.3 + rawpy 0.27.1 + numpy 2.4.6 + Pillow 13.0.0) and smoke-tested live launch against `119_PANA`.
+
+## IR-Mono Hub Integration & BLOCKERS #2 Calibration Audit (2026-11-27)
+
+- **7 synced IR-mono recipes integrated (`ir_recipes/mono_ir_recipes.json`, SSOT @ `be5b9d99`, untouched)**:
+  - `mono_headless/look.py`: added `load_ir_recipes()`, `get_ir_recipe()`, `ir_recipe_names()`, `ir_recipe_ids()`, `all_look_names()`, `apply_channel_weights()`, and RGB demosaic + auto-WB + 99th-percentile metering path in `decode_gray(..., channel_weights=...)` and `render_gray(..., ir_recipe=...)`. `load_profiles()` keeps the exact 29 indexed base looks (`0..28`), while `get_look()` also resolves all 7 IR recipes by `id` or `name`.
+  - `mono_headless/cli.py`: `--list-looks` prints both the 29 B&W looks and the 7 IR-mono recipes (with RGB weights & filters); added `--ir-recipe` to compose any IR channel mix with any B&W film look.
+  - `mono_ui/model.py` + `mono_ui/app.py` + `tools/build_app.py`: added the 7 IR presets to the B&W Look list (`29 + 7 IR`), added a dedicated `IR Channel Mix (7)` combobox + RGB weights readout after Gamma Curve (preserving `Combobox[0]=Lighting`, `Combobox[1]=Gamma`), and bundled `ir_recipes/mono_ir_recipes.json` in PyInstaller build config.
+- **Manual calibration audit of remaining `BLOCKERS.md` #2 parameters**:
+  - `core.build_tone_lut`: switched from `curve + 0.018` to `0.018 + 0.982 * curve` using the recovered `0.982` pool complement (eliminates highlight flat-clipping above `0.982`).
+  - `core.film_halation`: tightened default 1/8-scale radius from `min(dh, dw) // 2` to `max(2, min(dh, dw) // 8)` and replaced nearest-neighbor upscale with `_bilinear_at`.
+  - `look.py`: centralized calibrated constants (`FILM_HD_S=2.0`, `NR_EDGE_THRESHOLD=0.035`, `NR_DARK_EXP=1.5`, `SKY_GRADIENT_POWER=1.6`), moved `apply_sky_gradient` & `apply_hdr` into `look.py` (delegated from `core.py` and `mono_ui/model.py`), fixed `lighting_mask` to always broadcast to `(h, w)`, and balanced `Rembrandt` (~1.6× key/shadow ratio at strength 60) & `Under` while preserving P3-calibrated `Butterfly`.
+- **Verification**:
+  - `uv run --with pytest python -m pytest tests/test_film.py tests/test_tone.py tests/test_ir_recipes.py tests/test_calibration.py -v`: `20/20 passed` (including real RAW render of all 7 IR recipes on `DSCF5924.RAF` and headless Tk `MonoApp` verification).
+  - `python3 ~/Documents/ir-profiles-hub/exporters/ir_hub.py check`: `mono-rebuild IN SYNC (7 recipes @ be5b9d99)`.
+
+## Release Baseline: Mono CFA Equalization, Pixel Filter & `MONO.app` (2026-12-02)
+
+- **Clean-room adaptive 2×2 CFA phase equalization & impulse healing (`mono_headless/look.py`, `mono_ui/{model.py,app.py}`)**:
+  - Added `equalize_cfa_phases()` (spatially-varying 64×64 sub-phase tile flat-fielding + 3×3 coarse smoothing + bilinear upsampling via `core._bilinear_at`) and `fix_hot_dead_pixels()` (3×3 8-neighbor trimmed-6 impulse filter applied post-metering).
+  - Wired into `decode_gray(..., mono_equalize=True, fix_pixels=True)`, `render_gray(...)`, `Settings`, and the `Mono Phase Equalize` toggle in `MonoApp`.
+  - Measured on curated DC-S5 Mono frames (`~/Documents/_IR-raw-corpus/mono-s5/`, 12 `.RW2` files outside git): `P1191375` phase spread `10.10% -> 0.02%`, `d1/d2` `2.962 -> 0.991`, isolated hot pixels `165 -> 0`; `P1191379` spread `10.71% -> 0.01%`, `d1/d2` `3.106 -> 0.973`.
+  - Verified by `tests/test_mono_equalize.py` + full suite (`24/24 passed`).
+- **Release build & handoff status**:
+  - Synced `ir-hub.lock.json` to `b432b596` (`7` IR-mono recipes, `ir_recipes/` unchanged).
+  - Built standalone `dist/MONO.app` (`PyInstaller 6.22.3`, Python 3.14.7, Tcl/Tk 9.0) and installed to `/Applications/MONO.app`.
+  - `MONO-rebuild` is now the release/maintenance baseline; further active monochrome & IR development continues in `lightcraft-ir`.

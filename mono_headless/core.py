@@ -91,7 +91,8 @@ def _orient_linear(img, colors, orientation):
 
 def downsample_block(arr, max_w=1600):
     """Block-mean downsample to ~max_w wide (preview); vectorized."""
-    raise NotImplementedError("P0.1-3 stub: simple to implement (P1.1)")
+    from . import look as _look
+    return _look.downsample_block(arr, max_w=max_w)
 
 
 # --- tone & film engine (pure math, implemented from spec §4 / constants) ---
@@ -105,14 +106,15 @@ def build_gamma_lut(gamma=2.222, size=65536):
 
 def build_tone_lut(S, size=65536):
     """H&D characteristic curve LUT: 45% linear + 55% smoothstep(S),
-    then + 1.8% film-base fog (spec §4; constants: 0.45@H&D, 0.55, 0.018)."""
+    mapped with 1.8% film-base fog and its recovered complement 0.982
+    (spec §4; constants: 0.45@H&D, 0.55, 0.018, 0.982)."""
     import numpy as np
     x = np.linspace(0.0, 1.0, size, dtype=np.float64)
     # smoothstep-like S-curve shaped by S (S>1 hardens contrast around mid)
     s = max(1e-6, float(S))
     t = np.power(x, s) / (np.power(x, s) + np.power(1.0 - x, s))  # smoothstep family
     curve = 0.45 * x + 0.55 * t
-    curve = curve + 0.018  # 1.8% base fog
+    curve = 0.018 + 0.982 * curve  # 1.8% base fog without clipping top highlights
     return np.clip(curve, 0.0, 1.0).astype(np.float32)
 
 
@@ -127,20 +129,21 @@ def film_curve(values, S=1.0, gamma=2.222):
     return np.clip(out, 0.0, 1.0).astype(np.float32)
 
 
-def film_halation(img, threshold=0.9, amount=1.0, scale=8):
-    """Bloom: bright mask -> 1/8 scale -> gaussian blur -> upscale -> add.
-    spec §4 (low-frequency, cheap)."""
+def film_halation(img, threshold=0.9, amount=1.0, scale=8, radius=None):
+    """Bloom: bright mask -> 1/8 scale -> gaussian blur -> bilinear upscale -> add.
+    spec §4 (low-frequency, cheap). Default blur radius at 1/8 scale is
+    max(2, min(dh, dw) // 8) (~12.5% of short side) so halation stays local."""
     import numpy as np
     arr = np.asarray(img, dtype=np.float32)
     h, w = arr.shape[:2]
     mask = np.clip((arr - threshold) / max(1e-6, 1.0 - threshold), 0.0, 1.0)
     dh, dw = max(1, h // scale), max(1, w // scale)
     small = mask[:dh * scale, :dw * scale].reshape(dh, scale, dw, scale).mean(axis=(1, 3))
-    small = _gaussian_blut(small, radius=max(1, min(dh, dw) // 2))
-    # nearest upscale back
-    yy = (np.arange(h) * dh // h).astype(np.int64)
-    xx = (np.arange(w) * dw // w).astype(np.int64)
-    big = small[np.ix_(yy, xx)]
+    r = max(2, min(dh, dw) // 8) if radius is None else max(1, int(radius))
+    small = _gaussian_blut(small, radius=r)
+    ys = np.linspace(0.0, dh - 1, h, dtype=np.float32)[:, None]
+    xs = np.linspace(0.0, dw - 1, w, dtype=np.float32)[None, :]
+    big = _bilinear_at(small, xs, ys)
     return np.clip(arr + big * amount, 0.0, 1.0).astype(np.float32)
 
 
@@ -224,12 +227,14 @@ def edge_preserving_nr(img, strength=0.0):
 
 def apply_hdr(img, amount=0.0):
     """Single-frame HDR: shadow toe lift + highlight shoulder compression."""
-    raise NotImplementedError("P0.1-3 stub: P1.2 tone controls")
+    from . import look as _look
+    return _look.apply_hdr(img, amount)
 
 
-def apply_lighting(g, mode="off", strength=0.0):
-    """Apply simulated-lighting 0..1 grayscale mask to g."""
-    raise NotImplementedError("P0.1-3 stub: mask geometry unknown (BLOCKERS #2)")
+def apply_sky_gradient(g, amount=0.0):
+    """Top-down sky darkening with calibrated power falloff."""
+    from . import look as _look
+    return _look.apply_sky_gradient(g, amount)
 
 
 # --- spots (P0.1-5) --------------------------------------------------------

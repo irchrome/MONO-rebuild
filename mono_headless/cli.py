@@ -17,8 +17,8 @@ from PIL import Image
 from . import look as L
 
 
-def render_file(raw, out, look_name, quality=95, half_size=False):
-    g8 = L.render_u8(raw, look_name, half_size=half_size)
+def render_file(raw, out, look_name, quality=95, half_size=False, ir_recipe=None):
+    g8 = L.render_u8(raw, look_name, half_size=half_size, ir_recipe=ir_recipe)
     os.makedirs(os.path.dirname(os.path.abspath(out)) or ".", exist_ok=True)
     Image.fromarray(g8).save(out, quality=quality)
     return out
@@ -29,7 +29,10 @@ def main(argv=None):
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("raw", nargs="?", help="input RAW file")
     ap.add_argument("out", nargs="?", help="output JPG path")
-    ap.add_argument("--look", default="Standard", help="look name (English, Chinese or index)")
+    ap.add_argument("--look", default="Standard",
+                    help="look name (English, Chinese, index, or IR recipe id/name)")
+    ap.add_argument("--ir-recipe", default=None,
+                    help="optional IR-mono channel-mixer recipe id or name (combines with any --look)")
     ap.add_argument("--dir", help="convert every matching RAW in this folder")
     ap.add_argument("--out-dir", help="output folder for --dir mode")
     ap.add_argument("--quality", type=int, default=95)
@@ -53,6 +56,14 @@ def main(argv=None):
             print(f"{i:2d}  {r['name_en']:16s} {r['name_zh']:6s} "
                   f"grain={r['params']['grain']:3d} denoise={r['denoise']:3d} "
                   f"{' '.join(flags)}")
+        ir_list = L.load_ir_recipes()
+        if ir_list:
+            print("\nIR Mono Recipes (synced from ir-profiles-hub):")
+            for rec in ir_list:
+                w = [int(round(v)) for v in rec["channel_weights"]]
+                flt = ",".join(rec["filters"]) if rec["filters"] else "all"
+                print(f"IR  {rec['id']:18s} {rec['name']:24s} "
+                      f"RGB={w[0]:+4d}/{w[1]:+4d}/{w[2]:+4d}  filters={flt}")
         return 0
 
     if ns.dir:
@@ -66,14 +77,19 @@ def main(argv=None):
             return 2
         for f in files:
             base = os.path.splitext(f)[0]
-            out = os.path.join(ns.out_dir, f"{base}_{ns.look.replace(' ', '')}.jpg")
-            render_file(os.path.join(ns.dir, f), out, ns.look, ns.quality, ns.half)
+            tag = ns.look.replace(" ", "")
+            if ns.ir_recipe:
+                tag = f"{tag}_{ns.ir_recipe.replace(' ', '')}"
+            out = os.path.join(ns.out_dir, f"{base}_{tag}.jpg")
+            render_file(os.path.join(ns.dir, f), out, ns.look, ns.quality, ns.half,
+                        ir_recipe=ns.ir_recipe)
             print("wrote", out)
         return 0
 
     if not (ns.raw and ns.out):
         ap.error("give RAW and OUT, or --dir/--out-dir, or --list-looks")
-    print("wrote", render_file(ns.raw, ns.out, ns.look, ns.quality, ns.half))
+    print("wrote", render_file(ns.raw, ns.out, ns.look, ns.quality, ns.half,
+                               ir_recipe=ns.ir_recipe))
     return 0
 
 

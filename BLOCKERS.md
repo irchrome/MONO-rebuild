@@ -35,9 +35,12 @@ when that look is applied. Parameter order = TONE_NAMES:
 exposure, black_point, white_point, contrast, shadows, highlights, vignette, grain.
 
 Only 银盐 (Silver, index 3) has `special = "film"`; the other 28 are pure tone-param rows.
-Still unrecovered (unchanged): the derived constants computed in code — H&D S value, exact
-halation radius, denoise soft-gate weight, sky-gradient power, per-preset lighting-mask
-geometry. Those stay "match by eye" per spec §9/§10.
+Still unrecovered from binary literals (manually calibrated & unit-tested in `tests/test_calibration.py`, per spec §9/§10):
+- **H&D `S` value**: calibrated to `FILM_HD_S = 2.0` (P3 `Silver` 4× macro SSIM ~0.96, `hist_l1 ~0.07`); `build_tone_lut` now uses the recovered `0.018` / `0.982` base-fog complement (`0.018 + 0.982 * curve`) so highlights reach `1.0` without flat-clipping above `0.982`.
+- **Halation radius**: calibrated to local 1/8-scale radius `max(2, min(dh, dw) // 8)` (~12.5% of short side, replacing the overly wide `// 2`) with smooth `_bilinear_at` upscale (`threshold=0.86`, `amount=0.35`).
+- **Denoise soft-gate weight**: P3 corpus-calibrated `NR_EDGE_THRESHOLD = 0.035`, quadratic gate `(1 - edge/0.035)^2`, dark weighting `(1 - g)^1.5` (`NR_DARK_EXP = 1.5`).
+- **Sky-gradient power**: single-source `apply_sky_gradient()` in `mono_headless/look.py` with `SKY_GRADIENT_POWER = 1.6`, `SKY_GRADIENT_MAX_DARKEN = 0.55`.
+- **Per-preset lighting-mask geometry**: `Butterfly` P3 corpus-calibrated (`SSIM 0.96+`); `Rembrandt` calibrated to key/shadow contrast ratio ~1.6× at default `strength=60` (matching spec/constants.md `×1.6`); `Left`/`Right` exact mirrors; `Under` bottom key + subtle top falloff; all 8 modes broadcast to full `(h, w)`.
 
 ## Not blockers (resolved)
 - Algorithm numeric constants: recovered with offsets in spec/constants.md.

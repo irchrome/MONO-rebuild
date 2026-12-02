@@ -26,9 +26,16 @@ from mono_headless import look as L
 from . import model as M
 
 # authoritative English look-label ordering comes from profiles.json looks[]
-_LOOKS = [(i, L.load_profiles()[str(i)]["name_en"],
-           L.load_profiles()[str(i)]["name_zh"]) for i in range(29)]
+# followed by the synced IR-mono presets from ir_recipes/mono_ir_recipes.json
+_BASE_LOOKS = [(i, L.load_profiles()[str(i)]["name_en"],
+                L.load_profiles()[str(i)]["name_zh"]) for i in range(29)]
+_IR_RECIPES = L.load_ir_recipes()
+_LOOKS = _BASE_LOOKS + [(29 + j, r["name_en"], r["id"])
+                        for j, r in enumerate(_IR_RECIPES)]
 _EN_TO_ZH = {en: zh for _, en, zh in _LOOKS}
+
+_IR_MIX_OFF = "Off (CFA Luminance)"
+_IR_MIX_VALUES = [_IR_MIX_OFF] + [r["name"] for r in _IR_RECIPES]
 
 # spec §7 recommended bar: ten one-click looks + Next batch
 _RECO = ["Acro", "High Contrast", "Silver", "Noir", "Platinum",
@@ -178,14 +185,17 @@ class MonoApp(tk.Tk):
         self.count_lbl.pack(side="right", padx=6)
 
         # 2 B&W look & fine-tune
-        box = ttk.LabelFrame(col, text="B&W Look (29)")
+        look_title = (f"B&W Look ({len(_BASE_LOOKS)} + {len(_IR_RECIPES)} IR)"
+                      if _IR_RECIPES else f"B&W Look ({len(_BASE_LOOKS)})")
+        box = ttk.LabelFrame(col, text=look_title)
         box.pack(fill="x", pady=3, padx=2)
         lb_frame = ttk.Frame(box)
         lb_frame.pack(fill="x")
         self.look_list = tk.Listbox(lb_frame, height=8, width=26,
                                     exportselection=False)
-        for i, en, zh in _LOOKS:
-            self.look_list.insert("end", f"{i:2d}  {en}")
+        for i, en, _zh in _LOOKS:
+            tag = f"{i:2d}" if i < len(_BASE_LOOKS) else "IR"
+            self.look_list.insert("end", f"{tag}  {en}")
         self.look_list.pack(side="left", fill="both", expand=True)
         sb = ttk.Scrollbar(lb_frame, command=self.look_list.yview)
         self.look_list.config(yscrollcommand=sb.set)
@@ -197,6 +207,9 @@ class MonoApp(tk.Tk):
                         command=self._invalidate).pack(anchor="w")
         self._sepia = tk.BooleanVar(value=False)
         ttk.Checkbutton(box, text="Sepia Tint", variable=self._sepia,
+                        command=self._invalidate).pack(anchor="w")
+        self._mono_eq = tk.BooleanVar(value=True)
+        ttk.Checkbutton(box, text="Mono Phase Equalize", variable=self._mono_eq,
                         command=self._invalidate).pack(anchor="w")
         # tone sliders (8 tone + clarity + denoise + sky_gradient = 11)
         for key, label, lo, hi in [
@@ -246,6 +259,19 @@ class MonoApp(tk.Tk):
                            state="readonly", width=22)
         gcb.pack(anchor="w", padx=4, pady=3)
         gcb.bind("<<ComboboxSelected>>", lambda _e: self._sync_gamma())
+
+        # 4b IR channel mix (synced from ir-profiles-hub; placed after Gamma
+        # so Combobox[0]=Lighting and Combobox[1]=Gamma stay stable)
+        box = ttk.LabelFrame(col, text=f"IR Channel Mix ({len(_IR_RECIPES)})")
+        box.pack(fill="x", pady=3, padx=2)
+        self._ir_var = tk.StringVar(value=_IR_MIX_OFF)
+        ircb = ttk.Combobox(box, textvariable=self._ir_var, values=_IR_MIX_VALUES,
+                            state="readonly", width=22)
+        ircb.pack(anchor="w", padx=4, pady=(3, 1))
+        ircb.bind("<<ComboboxSelected>>", lambda _e: self._sync_ir_mix())
+        self._ir_info_lbl = ttk.Label(box, text="CFA direct luminance",
+                                      wraplength=280, justify="left")
+        self._ir_info_lbl.pack(anchor="w", padx=4, pady=(0, 3))
 
         # 5 dodge & burn
         box = ttk.LabelFrame(col, text="Dodge & Burn")
@@ -465,13 +491,36 @@ class MonoApp(tk.Tk):
 
     def _apply_look(self, name):
         self.model.settings.load_look(name)
-        for i, (_, en, _) in enumerate(_LOOKS):
-            if en == name:
+        target = self.model.settings.look
+        for i, (_, en, zh) in enumerate(_LOOKS):
+            if en == target or zh == name:
                 self.look_list.selection_clear(0, "end")
                 self.look_list.selection_set(i)
                 self.look_list.see(i)
                 break
+        self._refresh_ir_widget()
         self._refresh_sliders()
+        self._schedule_preview()
+
+    def _refresh_ir_widget(self):
+        if not hasattr(self, "_ir_var"):
+            return
+        rid = self.model.settings.ir_recipe
+        if not rid:
+            self._ir_var.set(_IR_MIX_OFF)
+            self._ir_info_lbl.config(text="CFA direct luminance")
+            return
+        rec = L.get_ir_recipe(rid)
+        self._ir_var.set(rec["name"])
+        w = [int(round(v)) for v in rec["channel_weights"]]
+        flt = ", ".join(rec["filters"]) if rec["filters"] else "all IR"
+        self._ir_info_lbl.config(
+            text=f"RGB {w[0]:+d}/{w[1]:+d}/{w[2]:+d}%  ({flt})")
+
+    def _sync_ir_mix(self):
+        val = self._ir_var.get()
+        self.model.settings.set_ir_recipe(None if val == _IR_MIX_OFF else val)
+        self._refresh_ir_widget()
         self._schedule_preview()
 
     def _refresh_sliders(self):
@@ -501,6 +550,8 @@ class MonoApp(tk.Tk):
     def _invalidate(self):
         self.model.settings.auto_levels = self._auto.get()
         self.model.settings.sepia = self._sepia.get()
+        self.model.settings.mono_equalize = self._mono_eq.get()
+        self.model.settings.fix_pixels = self._mono_eq.get()
         self.model.invalidate()
         self._schedule_preview()
 
@@ -942,9 +993,13 @@ class MonoApp(tk.Tk):
             zoom = "1:1"
         else:
             zoom = f"{int(round(self._view_scale * 100))}%"
+        look_desc = self.model.settings.look
+        ir_id = self.model.settings.ir_recipe
+        if ir_id and L.get_look(look_desc).get("special") != "ir_mono":
+            look_desc = f"{look_desc} + {ir_id}"
         self._set_status(
             f"{self.model.index + 1}/{len(self.model.raw_list)}  {name}  |  "
-            f"{self.model.settings.look}  |  {zoom}  ({g.shape[1]}x{g.shape[0]})")
+            f"{look_desc}  |  {zoom}  ({g.shape[1]}x{g.shape[0]})")
 
     def _update_analysis(self, g):
         a = M.analysis(g)

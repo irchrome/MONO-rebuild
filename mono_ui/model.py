@@ -86,6 +86,9 @@ class Settings:
         self.vignette_extra = 0
         self.auto_levels = False
         self.sepia = False
+        self.mono_equalize = True
+        self.fix_pixels = True
+        self.ir_recipe = None    # None / "Off" (CFA gray) or ir-profiles-hub recipe id
         self.lighting = "Off"
         self.lighting_strength = 60
         self.gamma_preset = "sRGB 标准"
@@ -108,11 +111,30 @@ class Settings:
 
     # -- look presets --------------------------------------------------------
     def load_look(self, name):
-        """Adopt a look's recovered slider values as the current parameters."""
+        """Adopt a look's recovered slider values (or IR-mono recipe) as current parameters."""
+        prev_is_ir = False
+        try:
+            prev_is_ir = L.get_look(self.look).get("special") == "ir_mono"
+        except KeyError:
+            pass
         prof = L.get_look(name)
-        self.look = name
+        self.look = prof["name_en"]
         self.params = {k: int(prof["params"][k]) for k in TONE_ORDER}
         self.denoise = int(prof["denoise"])
+        if prof.get("special") == "ir_mono":
+            self.ir_recipe = prof["ir_recipe_id"]
+        elif prev_is_ir:
+            # Leaving a pure IR-mono preset returns to standard CFA unless re-selected
+            self.ir_recipe = None
+        return self
+
+    def set_ir_recipe(self, name_or_id):
+        """Set or clear the IR-mono channel-mixer recipe (can compose with any look)."""
+        if not name_or_id or name_or_id == "Off":
+            self.ir_recipe = None
+        else:
+            rec = L.get_ir_recipe(name_or_id)
+            self.ir_recipe = rec["id"]
         return self
 
     # -- view helpers --------------------------------------------------------
@@ -140,29 +162,13 @@ def list_raw(folder):
 
 # ---------------------------------------------------------------- derived ops
 def _sky_gradient(g, amount):
-    """Top-down darkening with a power falloff (spec §4 'sky gradient').
-
-    Match-by-eye constant: the exponent (1.6) and max darkening (0.55) are the
-    same eyeballed family as vignette/lighting, validated by the A/B harness.
-    """
-    v = float(np.clip(amount, 0, 100)) / 100.0
-    if v <= 0:
-        return g
-    h, w = g.shape[:2]
-    yy = (np.arange(h, dtype=np.float32)[:, None]) / max(1, (h - 1))  # 0 top
-    falloff = np.power(1.0 - yy, 1.6)
-    mask = 1.0 - v * 0.55 * falloff
-    return np.clip(g * mask, 0.0, 1.0).astype(np.float32)
+    """Top-down darkening with a power falloff (delegates to mono_headless.look)."""
+    return L.apply_sky_gradient(g, amount)
 
 
 def _hdr(g, amount):
-    """Single-frame HDR (spec §4): shadow-toe lift + highlight-shoulder roll."""
-    v = float(np.clip(amount, 0, 100)) / 100.0
-    if v <= 0:
-        return g
-    lifted = g + v * 0.30 * (1.0 - g) ** 2      # open the toe
-    rolled = lifted - v * 0.22 * lifted ** 3    # compress the shoulder
-    return np.clip(rolled, 0.0, 1.0).astype(np.float32)
+    """Single-frame HDR (delegates to mono_headless.look)."""
+    return L.apply_hdr(g, amount)
 
 
 def _resize_mask(mask, shape):
@@ -273,7 +279,18 @@ def render(raw_path, settings, preview=False, max_w=1600):
     and downsamples so slider drags stay responsive (the original's preview
     worker; fine-preview checkbox calls this with preview=False).
     """
-    g = L.decode_gray(raw_path, half_size=preview)
+    prof = L.get_look(settings.look)
+    if settings.ir_recipe and settings.ir_recipe != "Off":
+        channel_weights = L.get_ir_recipe(settings.ir_recipe)["channel_weights"]
+    else:
+        channel_weights = prof.get("channel_weights")
+    g = L.decode_gray(
+        raw_path,
+        half_size=preview,
+        channel_weights=channel_weights,
+        mono_equalize=settings.mono_equalize,
+        fix_pixels=settings.fix_pixels,
+    )
     if settings.auto_levels:
         g = L.auto_levels(g)
     gp = load_gamma_presets()
@@ -293,11 +310,11 @@ def render(raw_path, settings, preview=False, max_w=1600):
     # tone block: user params (seeded from the look)
     g = L.apply_tone(g, settings.params)
 
-    prof = L.get_look(settings.look)
     if prof.get("special") == "film":
         from mono_headless import core as C
-        g = C.film_halation(g, threshold=0.86, amount=0.35)
-        g = C.film_curve(g, S=2.0, gamma=1.0)
+        g = C.film_halation(g, threshold=L.FILM_HALATION_THRESHOLD,
+                            amount=L.FILM_HALATION_AMOUNT)
+        g = C.film_curve(g, S=L.FILM_HD_S, gamma=1.0)
 
     if settings.hdr:
         g = _hdr(g, settings.hdr_strength)
