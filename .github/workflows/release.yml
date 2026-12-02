@@ -51,7 +51,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-14
+          - os: macos-latest
             platform_label: macos-arm64
           - os: ubuntu-latest
             platform_label: linux-x64
