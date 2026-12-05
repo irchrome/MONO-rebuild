@@ -100,3 +100,37 @@ GitHub Actions (`.github/workflows/release.yml`) automatically runs the test sui
 - [`ir_recipes/`](ir_recipes/) — Synced monochrome IR recipes (`mono_ir_recipes.json`) and sample metadata.
 - [`tools/`](tools/) — Cross-platform PyInstaller bundler (`build_app.py`), calibration, and corpus utilities.
 - [`tests/`](tests/) — Tone, film, IR-recipe, calibration, CFA phase-equalization, and UI acceptance tests.
+
+---
+
+## Continue Development on a New Machine
+
+To resume work on `MONO-rebuild` on a new macOS, Linux, or Windows workstation, clone the repository and paste the prompt below into your AI coding agent:
+
+### Copy-paste prompt for an AI coding agent
+
+````markdown
+You are working in `MONO-rebuild` (`https://github.com/irchrome/MONO-rebuild.git`), a clean-room B&W and infrared RAW processor with a Tkinter desktop UI (`mono_ui/`) and headless Python engine/CLI (`mono_headless/`).
+
+### 1. Environment setup & baseline check
+1. Clone `https://github.com/irchrome/MONO-rebuild.git` (branch `main`, release baseline `v1.0.0`) and `cd MONO-rebuild`.
+2. Create a Python `>= 3.11` virtual environment and install dependencies:
+   - `pip install -e . pytest pyinstaller`
+   - On Debian/Ubuntu, also ensure Tkinter & Xvfb are installed: `sudo apt-get install -y python3-tk xvfb`
+3. Read `spec.md`, `PROGRESS.md`, `BLOCKERS.md`, `AGENTS.md`, and `mono_headless/pipeline.py` to understand the architecture, calibrated parameters, and history.
+4. Run the baseline verification before editing anything:
+   - `pytest tests/test_film.py tests/test_tone.py tests/test_ir_recipes.py tests/test_calibration.py tests/test_mono_equalize.py -v`
+   - `python -m mono_headless.cli --list-looks` (confirm 29 B&W looks + 7 IR-mono recipes are listed).
+
+### 2. Project invariants (do not break)
+- **Clean-room & separation of concerns:** `mono_headless/` must stay pure NumPy / `rawpy` / Pillow with zero Tkinter imports; UI state/render logic in `mono_ui/model.py` must also stay Tkinter-free.
+- **SSOT contract with `ir-profiles-hub`:** Never edit `ir_recipes/mono_ir_recipes.json` or `ir_recipes/mono_ir_samples.json` by hand — they are generated from `ir-profiles-hub` (`ir_hub.py sync mono-rebuild`) and tracked by `ir-hub.lock.json`.
+- **Look & UI compatibility:** Keep `len([k for k in load_profiles() if k.isdigit()]) == 29` and keep the left-column combobox order in `mono_ui/app.py` (`[0]=Lighting`, `[1]=Gamma`, `[2]=IR Channel Mix`).
+- **Repository hygiene:** Never commit RAW files, secrets, or local machine paths.
+
+### 3. Current status, open backlog & releasing
+- Release `v1.0.0` is the standalone baseline (29 B&W looks, 7 IR-mono recipes, adaptive 2×2 CFA phase equalization `equalize_cfa_phases`, post-metering `fix_hot_dead_pixels`, and cross-platform PyInstaller bundles). Active monochrome & IR feature development continues in `lightcraft-ir`, while `MONO-rebuild` is in maintenance mode.
+- Remaining open item in GitHub Issues: **#2** (`Black Mist` P3 tone-range calibration — investigate a clean-room tone-range / soft-focus bloom step without relaxing `tests/a_b_harness.py` thresholds).
+- To publish a new release after changes: bump `version` in `pyproject.toml`, commit & push `main`, then push an annotated tag `vX.Y.Z` to trigger `.github/workflows/release.yml` (runs tests under Xvfb and builds macOS `arm64`, Linux `x64`, and Windows `x64` GitHub Release archives + `SHA256SUMS.txt`).
+````
+
